@@ -2544,3 +2544,59 @@ body {
     font-size: 1.15rem !important;
   }
 }
+/* ==========================================================================
+   TRABALHOS DA FACULDADE
+   ========================================================================== */
+.academic-works-section {
+  position: relative;
+  padding: 8rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.academic-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.academic-filters:empty {
+  display: none;
+}
+
+.academic-filter-btn {
+  font-size: 0.78rem;
+  font-family: monospace;
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.academic-filter-btn:hover,
+.academic-filter-btn.is-active {
+  color: var(--tech-cyan);
+  background: rgba(0, 245, 255, 0.08);
+  border-color: rgba(0, 245, 255, 0.3);
+}
+
+.academic-work-desc {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin-bottom: 1.2rem;
+}
+
+.academic-work-actions {
+  justify-content: flex-start;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.academic-work-actions a.btn-cert-interactive {
+  text-decoration: none;
+}

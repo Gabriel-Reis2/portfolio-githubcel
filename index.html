@@ -26,6 +26,7 @@
             <a href="#projects">Projetos</a>
             <a href="#skills">Habilidades</a>
             <a href="#certificates">Certificados</a>
+            <a href="#faculdade">Faculdade</a>
             <a href="#process">Processo</a>
             <a href="#contact">Contato</a>
         </div>
@@ -44,6 +45,7 @@
             <a href="#projects" class="mobile-nav-link">Projetos</a>
             <a href="#skills" class="mobile-nav-link">Habilidades</a>
             <a href="#certificates" class="mobile-nav-link">Certificados</a>
+            <a href="#faculdade" class="mobile-nav-link">Faculdade</a>
             <a href="#process" class="mobile-nav-link">Processo</a>
             <a href="#contact" class="mobile-nav-link">Contato</a>
             <a href="https://wa.me/5521998563527" target="_blank" class="btn-nav-accent mobile-nav-btn">Falar Comigo</a>
@@ -740,6 +742,22 @@
             </div>
         </section>
 
+
+        <!-- SECTION: TRABALHOS DA FACULDADE (UNINTER - ADS) -->
+        <section class="academic-works-section" id="faculdade">
+            <div class="certificates-container">
+                <h2 class="headline" style="text-align: center; margin-bottom: 1rem; margin-inline: auto;">
+                    Trabalhos da <span>Faculdade</span>
+                </h2>
+                <p style="text-align: center; color: var(--text-secondary); max-width: 650px; margin: 0 auto 2.5rem auto; font-size: 0.95rem;">
+                    Atividades, projetos e trabalhos desenvolvidos na graduação em Análise e Desenvolvimento de Sistemas (UNINTER), com o material disponível para visualizar e baixar.
+                </p>
+
+                <div class="academic-filters" id="academicFilters" role="tablist" aria-label="Filtrar trabalhos por semestre"></div>
+                <div class="certificates-grid" id="academicWorksGrid"></div>
+            </div>
+        </section>
+
         <!-- SECTION 6: WORK PROCESS (SEXTA SEÇÃO - ATUALIZADA) -->
         <section class="process-section" id="process">
             <div class="process-container">
@@ -881,6 +899,84 @@
     </div>
 
     <!-- Scripts for Interactivity -->
+    <!-- TRABALHOS DA FACULDADE: para adicionar um trabalho, coloque o arquivo na pasta "faculdade/" e acrescente um item na lista abaixo -->
+    <script>
+        const TRABALHOS_FACULDADE = [
+            // {
+            //     titulo: 'Nome do trabalho',
+            //     disciplina: 'Nome da disciplina',
+            //     semestre: '2025.1',
+            //     tipo: 'Trabalho / Projeto / Atividade',
+            //     descricao: 'Resumo curto do que foi feito.',
+            //     arquivo: 'faculdade/nome-do-arquivo.pdf',      // PDF abre no visualizador; outros formatos (.zip, .docx) só baixam
+            //     repositorio: 'https://github.com/gabriel-reis2/...' // opcional
+            // },
+        ];
+
+        (function renderTrabalhosFaculdade() {
+            const grid = document.getElementById('academicWorksGrid');
+            const filters = document.getElementById('academicFilters');
+            if (!grid) return;
+
+            const esc = (v) => String(v || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+            if (!TRABALHOS_FACULDADE.length) {
+                grid.innerHTML = `
+                    <div class="cert-card-glass" style="border-style: dashed; border-color: rgba(255, 255, 255, 0.15); grid-column: 1 / -1; text-align: center;">
+                        <h4 class="cert-card-title" style="margin-bottom: 0.4rem;">Material em organização</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Os trabalhos da graduação serão publicados aqui em breve.</p>
+                    </div>`;
+                return;
+            }
+
+            const card = (t) => {
+                const isPdf = /\.pdf$/i.test(t.arquivo || '');
+                const nomeArquivo = (t.arquivo || '').split('/').pop();
+                const verBtn = t.arquivo && isPdf ? `
+                    <button class="btn-cert-interactive" data-doc-src="${esc(t.arquivo)}" data-doc-title="${esc(t.titulo)}" data-doc-issuer="UNINTER • ${esc(t.disciplina)}">
+                        <i data-lucide="eye" style="width: 13px; height: 13px;"></i><span>Ver</span>
+                    </button>` : '';
+                const baixarBtn = t.arquivo ? `
+                    <a class="btn-cert-interactive" href="${esc(t.arquivo)}" download="${esc(nomeArquivo)}">
+                        <i data-lucide="download" style="width: 13px; height: 13px;"></i><span>Baixar</span>
+                    </a>` : '';
+                const repoBtn = t.repositorio ? `
+                    <a class="btn-cert-interactive" href="${esc(t.repositorio)}" target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="code" style="width: 13px; height: 13px;"></i><span>Código</span>
+                    </a>` : '';
+                return `
+                    <div class="cert-card-glass academic-work-card" data-semestre="${esc(t.semestre)}">
+                        <div>
+                            <div class="cert-card-top">
+                                <span class="cert-card-issuer">${esc(t.disciplina)}</span>
+                                <span class="cert-card-hours">${esc(t.semestre)}</span>
+                            </div>
+                            <h4 class="cert-card-title" style="margin-bottom: 0.5rem;">${esc(t.titulo)}</h4>
+                            ${t.tipo ? `<span class="cert-tag-pill" style="display: inline-block; margin-bottom: 0.8rem;">${esc(t.tipo)}</span>` : ''}
+                            ${t.descricao ? `<p class="academic-work-desc">${esc(t.descricao)}</p>` : ''}
+                        </div>
+                        <div class="cert-card-footer academic-work-actions">${verBtn}${baixarBtn}${repoBtn}</div>
+                    </div>`;
+            };
+
+            grid.innerHTML = TRABALHOS_FACULDADE.map(card).join('');
+
+            const semestres = [...new Set(TRABALHOS_FACULDADE.map(t => t.semestre).filter(Boolean))].sort();
+            if (filters && semestres.length > 1) {
+                filters.innerHTML = ['Todos', ...semestres].map((s, i) =>
+                    `<button class="academic-filter-btn${i === 0 ? ' is-active' : ''}" data-semestre="${i === 0 ? '' : esc(s)}">${esc(s)}</button>`).join('');
+                filters.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.academic-filter-btn');
+                    if (!btn) return;
+                    filters.querySelectorAll('.academic-filter-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+                    const sem = btn.dataset.semestre;
+                    grid.querySelectorAll('.academic-work-card').forEach(c => {
+                        c.style.display = !sem || c.dataset.semestre === sem ? '' : 'none';
+                    });
+                });
+            }
+        })();
+    </script>
     <script>
         // Initialize Lucide Icons
         lucide.createIcons();
