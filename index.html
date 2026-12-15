@@ -26,6 +26,7 @@
             <a href="#projects">Projetos</a>
             <a href="#skills">Habilidades</a>
             <a href="#certificates">Certificados</a>
+            <a href="#faculdade">Faculdade</a>
             <a href="#process">Processo</a>
             <a href="#contact">Contato</a>
         </div>
@@ -44,6 +45,7 @@
             <a href="#projects" class="mobile-nav-link">Projetos</a>
             <a href="#skills" class="mobile-nav-link">Habilidades</a>
             <a href="#certificates" class="mobile-nav-link">Certificados</a>
+            <a href="#faculdade" class="mobile-nav-link">Faculdade</a>
             <a href="#process" class="mobile-nav-link">Processo</a>
             <a href="#contact" class="mobile-nav-link">Contato</a>
             <a href="https://wa.me/5521998563527" target="_blank" class="btn-nav-accent mobile-nav-btn">Falar Comigo</a>
@@ -740,6 +742,22 @@
             </div>
         </section>
 
+
+        <!-- SECTION: TRABALHOS DA FACULDADE (UNINTER - ADS) -->
+        <section class="academic-works-section" id="faculdade">
+            <div class="certificates-container">
+                <h2 class="headline" style="text-align: center; margin-bottom: 1rem; margin-inline: auto;">
+                    Trabalhos da <span>Faculdade</span>
+                </h2>
+                <p style="text-align: center; color: var(--text-secondary); max-width: 650px; margin: 0 auto 2.5rem auto; font-size: 0.95rem;">
+                    Atividades, projetos e trabalhos desenvolvidos na graduação em Análise e Desenvolvimento de Sistemas (UNINTER), com o material disponível para visualizar e baixar.
+                </p>
+
+                <div class="academic-filters" id="academicFilters" role="tablist" aria-label="Filtrar trabalhos por semestre"></div>
+                <div class="certificates-grid" id="academicWorksGrid"></div>
+            </div>
+        </section>
+
         <!-- SECTION 6: WORK PROCESS (SEXTA SEÇÃO - ATUALIZADA) -->
         <section class="process-section" id="process">
             <div class="process-container">
@@ -881,6 +899,190 @@
     </div>
 
     <!-- Scripts for Interactivity -->
+    <!-- TRABALHOS DA FACULDADE: para adicionar um trabalho, coloque o arquivo na pasta "faculdade/" e acrescente um item na lista abaixo -->
+    <script>
+        const TRABALHOS_FACULDADE = [
+            // Campos: titulo, disciplina, semestre (ano), tipo, descricao,
+            // arquivo (PDF abre no visualizador; outros formatos só baixam),
+            // codigo (opcional: .zip/.py para baixar), repositorio (opcional: link do GitHub)
+            {
+                titulo: 'API REST Baozi Store',
+                disciplina: 'Desenvolvimento Web Back-End',
+                semestre: '2026',
+                tipo: 'Atividade Prática',
+                descricao: 'API REST com Java, Spring Boot, Spring Data JPA e MySQL para clientes, produtos e pedidos, com testes no Postman e diagrama UML.',
+                arquivo: 'faculdade/desenvolvimento-web-back-end-baozi-store.pdf',
+                codigo: 'faculdade/baozi-store-api-spring-boot.zip'
+            },
+            {
+                titulo: 'Fila de triagem hospitalar com lista encadeada',
+                disciplina: 'Estrutura de Dados',
+                semestre: '2026',
+                tipo: 'Atividade Prática',
+                descricao: 'Fila de atendimento com prioridade (cartões verde e amarelo) implementada em Python com lista encadeada.',
+                arquivo: 'faculdade/estrutura-de-dados-fila-de-triagem.pdf',
+                codigo: 'faculdade/estrutura-de-dados-codigo-python.zip'
+            },
+            {
+                titulo: 'Jogo da Cobrinha em Pygame',
+                disciplina: 'Linguagem de Programação Aplicada',
+                semestre: '2026',
+                tipo: 'Projeto',
+                descricao: 'Demo de jogo 2D em Python com Pygame, com controle do jogador, desafio, sons e condições de vitória e derrota.',
+                codigo: 'faculdade/jogo-da-cobrinha-pygame.zip'
+            },
+            {
+                titulo: 'Sistema de controle de estoque',
+                disciplina: 'Engenharia de Software',
+                semestre: '2026',
+                tipo: 'Atividade Prática',
+                descricao: 'Sistema em Python para entrada e saída de produtos do estoque a partir de uma história de usuário, com validação de quantidade.',
+                codigo: 'faculdade/engenharia-de-software-controle-de-estoque.py'
+            },
+            {
+                titulo: 'Banco de dados em grafo com Neo4j',
+                disciplina: 'Banco de Dados NoSQL',
+                semestre: '2026',
+                tipo: 'Atividade Prática',
+                descricao: 'Importação de arquivos JSON para o Neo4j com Cypher, criação de nós e arestas, descoberta da hashtag principal e análise dos dados.',
+                arquivo: 'faculdade/banco-de-dados-nosql-neo4j.pdf'
+            },
+            {
+                titulo: 'Cofrinho de moedas',
+                disciplina: 'Programação Orientada a Objetos',
+                semestre: '2025',
+                tipo: 'Atividade Prática',
+                descricao: 'Sistema em Java que aplica herança e polimorfismo para adicionar, remover, listar e converter moedas para Real.',
+                codigo: 'faculdade/cofrinho-de-moedas-java.zip'
+            },
+            {
+                titulo: 'Aplicativo de mapeamento de ocorrências',
+                disciplina: 'Atividade Extensionista I',
+                semestre: '2025',
+                tipo: 'Projeto de Extensão',
+                descricao: 'Proposta de aplicativo colaborativo para registrar roubos e furtos em um mapa interativo, ligado às ODS 11 e 16.',
+                arquivo: 'faculdade/atividade-extensionista-i-trabalho-final.pdf'
+            },
+            {
+                titulo: 'Aurora Bank: protótipo de app bancário',
+                disciplina: 'Design de Interação',
+                semestre: '2025',
+                tipo: 'Atividade Prática',
+                descricao: 'Definição de identidade visual, requisitos funcionais e protótipo de um aplicativo bancário.',
+                arquivo: 'faculdade/design-de-interacao-aurora-bank.pdf'
+            },
+            {
+                titulo: 'Requisitos, casos de uso e diagrama de classes',
+                disciplina: 'Análise de Sistemas',
+                semestre: '2025',
+                tipo: 'Atividade Prática',
+                descricao: 'Levantamento de requisitos funcionais e não funcionais, diagrama de caso de uso e diagrama de classes.',
+                arquivo: 'faculdade/analise-de-sistemas-caderno-de-respostas.pdf'
+            },
+            {
+                titulo: 'Portfólio pessoal (CV online)',
+                disciplina: 'Fundamentos da Programação Web',
+                semestre: '2025',
+                tipo: 'Atividade Prática',
+                descricao: 'Site de portfólio em HTML e CSS com as páginas Sobre mim, Formação, Portfólio e Contato.',
+                arquivo: 'faculdade/fundamentos-programacao-web-portfolio-pessoal.pdf'
+            },
+            {
+                titulo: 'Modelagem e banco de uma rede de hotéis',
+                disciplina: 'Banco de Dados Relacional',
+                semestre: '2025',
+                tipo: 'Trabalho',
+                descricao: 'Modelo entidade-relacionamento e implementação em SQL do banco de dados de uma rede de hotéis, com scripts para popular as tabelas.',
+                arquivo: 'faculdade/banco-de-dados-relacional-rede-de-hoteis.pdf',
+                codigo: 'faculdade/banco-de-dados-relacional-mer-e-sql.zip'
+            },
+            {
+                titulo: 'Algoritmos em Python',
+                disciplina: 'Lógica de Programação e Algoritmos',
+                semestre: '2025',
+                tipo: 'Trabalho',
+                descricao: 'Exercícios em Python com estruturas condicionais, laços e funções: parcelamento, fábrica de camisetas, loja de marmitas e empresa.',
+                codigo: 'faculdade/logica-de-programacao-python.zip'
+            },
+            {
+                titulo: 'Página pessoal em HTML, CSS e JavaScript',
+                disciplina: 'Fundamentos de Desenvolvimento de Software',
+                semestre: '2025',
+                tipo: 'Atividade Prática',
+                descricao: 'Página simples sem frameworks, publicada no GitHub Pages.',
+                arquivo: 'faculdade/fundamentos-desenvolvimento-software-pagina-pessoal.pdf',
+                repositorio: 'https://github.com/Gabriel-Reis2/Trabalho-FDS'
+            },
+        ];
+
+        (function renderTrabalhosFaculdade() {
+            const grid = document.getElementById('academicWorksGrid');
+            const filters = document.getElementById('academicFilters');
+            if (!grid) return;
+
+            const esc = (v) => String(v || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+            if (!TRABALHOS_FACULDADE.length) {
+                grid.innerHTML = `
+                    <div class="cert-card-glass" style="border-style: dashed; border-color: rgba(255, 255, 255, 0.15); grid-column: 1 / -1; text-align: center;">
+                        <h4 class="cert-card-title" style="margin-bottom: 0.4rem;">Material em organização</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Os trabalhos da graduação serão publicados aqui em breve.</p>
+                    </div>`;
+                return;
+            }
+
+            const card = (t) => {
+                const isPdf = /\.pdf$/i.test(t.arquivo || '');
+                const nomeArquivo = (t.arquivo || '').split('/').pop();
+                const verBtn = t.arquivo && isPdf ? `
+                    <button class="btn-cert-interactive" data-doc-src="${esc(t.arquivo)}" data-doc-title="${esc(t.titulo)}" data-doc-issuer="UNINTER • ${esc(t.disciplina)}">
+                        <i data-lucide="eye" style="width: 13px; height: 13px;"></i><span>Ver</span>
+                    </button>` : '';
+                const baixarBtn = t.arquivo ? `
+                    <a class="btn-cert-interactive" href="${esc(t.arquivo)}" download="${esc(nomeArquivo)}">
+                        <i data-lucide="download" style="width: 13px; height: 13px;"></i><span>Baixar</span>
+                    </a>` : '';
+                const codigoBtn = t.codigo ? `
+                    <a class="btn-cert-interactive" href="${esc(t.codigo)}" download="${esc(t.codigo.split('/').pop())}">
+                        <i data-lucide="file-code-2" style="width: 13px; height: 13px;"></i><span>Código</span>
+                    </a>` : '';
+                const repoBtn = t.repositorio ? `
+                    <a class="btn-cert-interactive" href="${esc(t.repositorio)}" target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="external-link" style="width: 13px; height: 13px;"></i><span>GitHub</span>
+                    </a>` : '';
+                return `
+                    <div class="cert-card-glass academic-work-card" data-semestre="${esc(t.semestre)}">
+                        <div>
+                            <div class="cert-card-top">
+                                <span class="cert-card-issuer">${esc(t.disciplina)}</span>
+                                <span class="cert-card-hours">${esc(t.semestre)}</span>
+                            </div>
+                            <h4 class="cert-card-title" style="margin-bottom: 0.5rem;">${esc(t.titulo)}</h4>
+                            ${t.tipo ? `<span class="cert-tag-pill" style="display: inline-block; margin-bottom: 0.8rem;">${esc(t.tipo)}</span>` : ''}
+                            ${t.descricao ? `<p class="academic-work-desc">${esc(t.descricao)}</p>` : ''}
+                        </div>
+                        <div class="cert-card-footer academic-work-actions">${verBtn}${baixarBtn}${codigoBtn}${repoBtn}</div>
+                    </div>`;
+            };
+
+            grid.innerHTML = TRABALHOS_FACULDADE.map(card).join('');
+
+            const semestres = [...new Set(TRABALHOS_FACULDADE.map(t => t.semestre).filter(Boolean))].sort().reverse();
+            if (filters && semestres.length > 1) {
+                filters.innerHTML = ['Todos', ...semestres].map((s, i) =>
+                    `<button class="academic-filter-btn${i === 0 ? ' is-active' : ''}" data-semestre="${i === 0 ? '' : esc(s)}">${esc(s)}</button>`).join('');
+                filters.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.academic-filter-btn');
+                    if (!btn) return;
+                    filters.querySelectorAll('.academic-filter-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+                    const sem = btn.dataset.semestre;
+                    grid.querySelectorAll('.academic-work-card').forEach(c => {
+                        c.style.display = !sem || c.dataset.semestre === sem ? '' : 'none';
+                    });
+                });
+            }
+        })();
+    </script>
     <script>
         // Initialize Lucide Icons
         lucide.createIcons();
